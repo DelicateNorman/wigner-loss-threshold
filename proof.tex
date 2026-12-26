@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Wigner negativity at half transmission},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}QUANTUM OPTICS \quad / \quad VACUUM LOSS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dm}{\dd m}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+{\huge\bfseries\color{ink}Wigner negativity at half transmission\par}
+{\large\color{green}A uniform expansion and a question about the optimal input\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad How much negativity can survive?}
+
+Pass a single oscillator mode through a vacuum beam splitter of power transmission $\eta$ and discard the other output. Call the resulting channel $\mathcal L_\eta$. Use complex amplitude $\alpha$, measure $\dm(\alpha)=\dd^2\alpha/\pi$, and Wigner density normalized to $2\ee^{-2|\alpha|^2}$ for vacuum. Define
+\[
+ q=2\eta-1,\qquad V_q(\rho)=\int_\C[-W_{\mathcal L_\eta(\rho)}]_+\dm,\qquad
+ N(q)=\sup_\rho V_q(\rho).
+\]
+Here $0<q<1$ and the inputs are arbitrary density operators. They may depend on $q$, with no photon budget. At $q=0$ the density is a scaled Husimi function and is everywhere nonnegative. We ask for the optimal signal just above that threshold.
+
+\subt{Question}
+With $v=\sqrt{3}/2$, is it true that
+\[
+ \boxed{\displaystyle\lim_{q\downarrow0}\frac{N(q)}{q^2}
+ =\frac{K_\triangle}{2},\quad
+ K_\triangle=4\pi v\sqrt{2v}\,\ee^{-\pi v/2}
+ \prod_{j=1}^\infty(1-(-\ee^{-2\pi v})^j)^6\ ?}
+\]
+The proposed coefficient is about $1.88545985$. A single photon gives only $1/2$.
+
+\subt{Partial theorem}
+Represent a pure input by its analytic function $F$ as on the next page. Set
+\[
+ \Sc(F)=\frac{\sum_{a:F(a)=0}\ee^{-|a|^2}|F'(a)|^2}
+                   {\int_\C\ee^{-|z|^2}|F(z)|^2\dm(z)},\qquad
+ S=\sup_F\Sc(F).
+\]
+Count each zero once. Multiple zeros contribute zero. We prove
+\[
+ V_q(F)=\tfrac12 q^2\Sc(F)+O(q^{5/2})\quad\text{uniformly},
+ \qquad N(q)=\tfrac12 q^2 S+O(q^{5/2}),\qquad K_\triangle\le S<12.
+\]
+The same supremum is obtained with finite polynomials, even with rational complex roots, or with periodic intensities on square cells of unrestricted area. Among periodic intensities with one zero per cell the triangular array is optimal. Arbitrary inputs remain open.
+
+\page{2 \quad Parity viewed from a moving origin}
+
+Write $F(z)=\sum_{n\ge0}f_n z^n/\sqrt{n!}$ for the state with number amplitudes $f_n$. Orthogonality on circles gives $\|F\|^2=\sum|f_n|^2$ for the denominator on page 1. We take $\|F\|=1$ throughout the expansion. At a moving origin $z$ set
+\[
+ F_z(w)=\ee^{-|z|^2/2-\bar z w}F(z+w),\qquad
+ c_j(z)=F_z^{(j)}(0)/\sqrt{j!}.
+\]
+The transform is displacement by $-\bar z$, since creation acts by multiplication and annihilation by differentiation. Successive translations compose up to a constant phase. Thus $|c_j|$ simply translates under changes of origin.
+
+\subt{The loss channel}
+Take $W_\rho(\alpha)$ to be twice the parity expectation after displacement by $-\alpha$. Displacing the input by $\beta$ displaces the retained mode by $\sqrt\eta\,\beta$ since the beam splitter linearly combines the two mode amplitudes. Tracing the second mode removes its displacement. For $j$ incident photons the retained number is binomial, so the mean parity is $(1-2\eta)^j$. Off-diagonal terms do not enter because the two output counts together determine the input count. This gives, in agreement with [1],
+\[
+ \eta W_{\mathcal L_\eta(F)}(\sqrt\eta\,\bar z)
+ =(1+q)\sum_{j=0}^\infty(-q)^j |c_j(z)|^2.
+\]
+The factor $\eta$ accounts for area. In particular $V_q$ is obtained by integrating the negative part of this whole expression against $\dm(z)$.
+
+\subt{Integral control without an energy moment}
+For every $j$ one has $\int|c_j(z)|^2\dm(z)=1$. Indeed the inner product of $F_z(u)$ with $F_z(v)$ integrated over $z$ is $\ee^{u\bar v}$, taking the conjugate on the second factor. For polynomials this follows by shifting the factors in the Gaussian integral
+\[
+ \int\ee^{-|z|^2-\bar z u-z\bar v} F(z+u)\overline{F(z+v)}\dm(z)
+ =\ee^{u\bar v}\|F\|^2 .
+\]
+To check the shift, replace $F(z+u),\overline{F(z+v)}$ by $\exp(A(z+u)),\exp(B(\bar z+\bar v))$ and compare coefficients in $A,B$. Now compare $u,\bar v$ coefficients and pass to general $F$ by polynomial approximation, using pointwise convergence of derivatives to identify the $L^2$ limits.
+
+The parity series therefore converges absolutely in $L^1$. For a mixed state use a countable spectral decomposition. Convexity of the integrated negative part shows pure states suffice for $N(q)$. Pointwise negativity at an individual displacement would give a different optimization.
+
+\page{3 \quad How many large derivatives can coexist?}
+
+We need estimates that tolerate arbitrarily crowded or multiple zeros. First we bound the entire coefficient. For any center $b$ take $h(w)=F_b(Rw)$ with $R=\sqrt2$. Let $u_1,\ldots,u_n$ be the distinct zeros of $h$ with $|u_i|\le1/\sqrt5$. Removing their disk Blaschke factors $(w-u_i)/(1-\bar u_i w)$ leaves a holomorphic function with the same boundary mean square $M_b$ on the unit circle. The squared value of this quotient at $u_i$ is at most $M_b/(1-|u_i|^2)$ by the Taylor series and Cauchy--Schwarz. Thus
+\[
+ \sum_i(1-|u_i|^2)^3|h'(u_i)|^2
+ \le M_b \sum_i\prod_{j\ne i}\left|\frac{u_i-u_j}{1-\bar u_j u_i}\right|^2
+ \le \tfrac{10}{9} M_b .
+\]
+For $n>0$ the last factor is at most $n(5/9)^{n-1}$, maximized at $n=2$. Indeed the largest pair distance in this metric occurs at opposite ends of a diameter of the smaller disk.
+
+Integrate in $\dm(b)$. The mean $M_b$ integrates to $\ee^{R^2}$ by translation. At $a=b+Ru_i$ the squared derivative is $R^2\ee^{R^2|u_i|^2-|a|^2}|F'(a)|^2$. Nonnegative summation now gives
+\[
+ 4\Sc(F)\int_0^{1/5}\ee^{2x}(1-x)^3\dd x\le \tfrac{10}{9}\ee^2 .
+\]
+This implies $\Sc(F)<12$, even using $1+2x+2x^2$ for the exponential inside the integral and $\ee^2<7.4$.
+
+\subt{A local version for arbitrary level sets}
+Tile by half-open unit squares centered at $b\in\mathbb Z+\mathrm i\mathbb Z$. Define
+\[
+ m_b=\int_{|w|\le5}\ee^{-|w|^2}|F_b(w)|^2\dm(w),\qquad G=F_b/\sqrt{m_b}.
+\]
+All $m_b>0$ and $\sum_b m_b=O(1)$ by bounded overlap. On $|w|\le3$, $G$ and its first two derivatives are universally bounded by the mean value inequality and Cauchy estimates.
+
+For $|w|\le 2$ the number of distinct solutions of $G(w)=u$ with $|G'(w)|\ge s>0$ is $O(1+\log^+(1/s))$ uniformly in $u$. If there is one, $u$ is bounded. Remove the factors for these solutions on the disk of radius three as above. Each derivative at them is bounded by $C(12/13)^{n-1}$ since the scaled disk has radius $2/3$. This proves the count. In particular the sum of derivative magnitudes at these zeros, even without the cutoff, is bounded by summing dyadic ranges. Constant functions contribute no noncritical solutions.
+\page{4 \quad Upper estimate at the threshold}
+
+Write $r=\sqrt q$, $D=q|c_1|^2-|c_0|^2$. It suffices to bound $\int[D]_+\dm$ from above since the discarded odd terms of order at least three have integrated absolute sum $q^3/(1-q^2)$ before multiplication by $1+q$.
+
+In each square use local coordinate $w=z-b$ and $G$ from page 3. We have
+\[
+ D/m_b=\ee^{-|w|^2}\left(r^2|G'(w)-\bar wG(w)|^2-|G(w)|^2\right).
+\]
+Thus $D>0$ requires $|G(w)|\le 2r|G'(w)|$ for small $r$. All constants below are independent of the input.
+
+\subt{Small derivatives}
+Fix a sufficiently large absolute $A$. In a range $s/2<|G'|\le s$ with $s\le Ar$, the integral of $[D]_+/m_b$ is at most
+\[
+ C r^2\int_{\{|G|\le2rs,\ s/2<|G'|\le s\}\cap\text{square}} |G'|^2\dm
+ \le C' r^4 s^2(1+\log^+(1/s)).
+\]
+Indeed the real Jacobian is $|G'|^2$. Change variables on inverse branches and use the level count on page 3. Summing $s=Ar,Ar/2,\ldots$ gives $O(r^6(1+|\log r|))$. This step keeps regions of arbitrarily flat near-zeros under control.
+
+\subt{Large derivatives}
+If $D>0$ and $|G'(w)|>Ar$, the disk of radius $4r$ about $w$ contains exactly one simple zero $u$ of $G$. On its circle the constant term has size at most $2r|G'(w)|$ and the Taylor remainder is at most $Cr^2$, so the linear term dominates by choice of $A$. We have $|u|\le2$. Put $a=b+u$, $H_a=\ee^{-|a|^2}|F'(a)|^2=m_b\ee^{-|u|^2}|G'(u)|^2$. Taylor expansion on $|w-u|\le4r$ gives
+\[
+ |D-H_a(r^2-|z-a|^2)|
+ \le C m_b r^3 (|G'(u)|+r).
+\]
+Indeed $G(w)=G'(u)(w-u)+O(r^2)$, the covariant derivative differs from $G'(u)$ by $O(r)$ and the exponential weight changes by $O(r)$. Also $|G'(u)|\ge Ar/2$ after increasing $A$.
+
+Charge each point to its assigned zero. Integrating the errors costs $O(m_b r^5)$ per square by the derivative sum bound. Across all squares the sets assigned to a given global zero are disjoint, so each positive cap contributes at most $H_a r^4/2$ in total. Summing proves the desired upper bound.
+
+\page{5 \quad Lower estimate and finite witnesses}
+
+In the square containing $a=b+u$ retain a zero if $|G'(u)|>Ar$. The sum of $H_a$ for all omitted zeros is $O(r)$, by the derivative sum bound and $\sum m_b=O(1)$. Every retained zero is alone in a disk of radius $4r$ by the linear term comparison. In particular the disks of radius $r$ are pairwise disjoint, even across square boundaries.
+
+On each such smaller disk the Taylor estimate on page 4 applies using the square of the zero. Also $|c_2|^2\le C m_b$ throughout by the translated second derivative formula. Hence replacing $[D-q^2|c_2|^2]_+$ there by the positive cap costs at most
+\[
+ C m_b\big(r^5|G'(u)|+r^6\big)
+ \le C' m_b r^5 |G'(u)|
+\]
+in integrated error. Further even terms have total integral at most $q^4/(1-q^2)$ over the entire plane. Dropping all higher odd terms gives a lower bound. This recovers the sum of caps up to $O(r^5)$, including the omitted zeros. Together with page 4 and the bound on $\Sc$ this proves the uniform expansion, as the exterior factor $1+q$ changes the leading term by $O(r^6)$.
+
+\subt{Why a finite counterexample would suffice}
+
+Truncate any $F$ in the number basis. The resulting polynomials converge in norm and with all derivatives on compact subsets. Any finite list of simple zeros persists nearby with the corresponding terms converging by local uniform convergence and Rouch\'e's theorem. The other contributions are nonnegative. This proves
+\[
+ S=\sup_{P\ {\rm polynomial},\,P\ne0}\Sc(P).
+\]
+For a monic polynomial $P(z)=\prod_i(z-a_i)=\sum p_j z^j$ the numerator is
+\[
+ \sum_i \ee^{-|a_i|^2}\prod_{l\ne i}|a_i-a_l|^2
+\]
+and the denominator is $\sum_j j! |p_j|^2$. These are continuous in the full root list with repetitions. Hence it suffices to use roots with rational real and imaginary parts. Section 9 describes a one-sided test for strict violations.
+
+For a single photon $P(z)=z$ we have $\Sc=1$. Directly the output is a vacuum and single photon mixture giving $W=2\ee^{-2|\alpha|^2}(-q+4\eta|\alpha|^2)$. Its negative volume is $(1+q)\exp(-q/(1+q))-1$, in agreement with the expansion. A fixed number state with $n\ge2$ instead has a multiple zero and no quadratic contribution.
+
+\page{6 \quad Periodic intensities give the same supremum}
+
+For a nonzero entire $H$ with periodic intensity $I(z)=\ee^{-|z|^2}|H(z)|^2$ under two independent periods, define
+\[
+ K(H)=\frac{\sum_{a\ {\rm in\ cell}}\ee^{-|a|^2}|H'(a)|^2}{\int_{\rm cell} I\dm},
+\]
+summing zeros once modulo periods. The weights are periodic since they are the quadratic coefficients of intensity at the zeros. Boundary points are counted with a half-open convention.
+
+\subt{From a periodic pattern to physical states}
+Let $F(z)=H(tz)$, $0<t<1$. It has finite norm because the intensity acquires a Gaussian envelope. With $\delta=t^{-2}-1$,
+\[
+ \Sc(F)=t^4\frac{\sum_{H(a)=0}\ee^{-\delta|a|^2}\ee^{-|a|^2}|H'(a)|^2}
+ {\int_\C\ee^{-\delta|z|^2}I(z)\dm(z)}\longrightarrow K(H)
+ \quad(t\uparrow1).
+\]
+Indeed the periodized Gaussian times $\delta$ converges uniformly on the cell to the reciprocal cell area in measure $m$, by Gaussian Riemann sums. This proves $K(H)\le S$ without assigning a pure state to the infinite pattern itself.
+
+\subt{From a polynomial to square periods}
+Conversely let $P$ be a nonzero polynomial. For positive integer $k$ put $l=\sqrt{\pi k}$ and $\Gamma=l(\mathbb Z+\mathrm i\mathbb Z)$. Form
+\[
+ H(z)=\sum_{\lambda=l(m+\mathrm i n)\in\Gamma}(-1)^{kmn}
+ \ee^{\bar\lambda z-|\lambda|^2/2}P(z-\lambda).
+\]
+Each summand after weighting by $\ee^{-|z|^2/2}$ has modulus $\ee^{-|z-\lambda|^2/2}|P(z-\lambda)|$, so the series converges locally uniformly. Shifting $z$ by $\mu=l(p+\mathrm i h)$ and reindexing $\lambda\mapsto\lambda+\mu$ produces the common factor $(-1)^{kph}\exp(\bar\mu z+|\mu|^2/2)$, since the cross phase is $(-1)^{k(mh-np)}$. Thus $I$ has square periods.
+
+As $k\to\infty$, $H\to P$ locally uniformly. On the centered square of side $l$ the weighted sum excluding $\lambda=0$ is uniformly $O(\ee^{-c l^2})$ for some $c>0$ by Gaussian decay. Hence the denominator tends to $\|P\|^2$. Simple zeros of $P$ persist inside this cell. Consequently $\liminf K(H)\ge\Sc(P)$, proving the asserted equality of suprema.
+\page{7 \quad The best lattice with one zero per cell}
+
+Distributionally $\Delta\log I=4\pi\sum_a m(a)\delta_a-4$ with $m(a)$ the holomorphic multiplicity (ordinary Euclidean area). Integration on a torus gives cell area $\pi k$ for $k$ zeros counted with multiplicity. Two such intensities with identical zero divisors differ by a factor because the log ratio is harmonic on the torus.
+
+For $k=1$ write the periods, after rotation, as $l,l\tau$, $\tau=u+\mathrm i v$, $v>0$, $l^2=\pi/v$. Move the zero to zero. With $\zeta=z/l$ use
+\[
+ H(z)=(2v)^{1/4}\ee^{z^2/2}\theta_1(\pi\zeta\mid\tau),
+ \qquad
+ \theta_1(x\mid\tau)=-\mathrm i\sum_{n\in\mathbb Z}(-1)^n
+ \ee^{\pi\mathrm i\tau(n+1/2)^2+\mathrm i(2n+1)x}.
+\]
+Reindexing proves periodicity of $I=\sqrt{2v}\ee^{-2\pi(\Im \zeta)^2/v}|\theta_1|^2$. Oddness supplies the zero. In $\zeta=x+\tau y$, integration over $0\le x\le1$ leaves $\sqrt{2v}\sum_n\exp[-2\pi v(n+1/2+y)^2]$, of mean one over $y$. The Jacobi triple product gives $\theta_1'(0\mid\tau)=2\ee^{\pi\mathrm i\tau/4}\prod_{n\ge1}(1-\ee^{2\pi\mathrm i n\tau})^3$. Hence
+\[
+ K_\tau=\pi v\sqrt{2v}\,|\theta_1'(0\mid\tau)|^2.
+\]
+
+\subt{Shape comparison}
+Choose a shortest lattice vector first, reduce the second by an integral multiple and reflect if needed. Then $0\le u\le1/2$, $|\tau|\ge1$, $v\ge\sqrt3/2$. Up to a constant,
+\[
+ \log K_\tau=\tfrac32\log v-\tfrac\pi2 v
+ -6\sum_{n\ge1}\frac{\sigma_1(n)}{n}r^n\cos(2\pi n u),\qquad
+ r=\ee^{-2\pi v},
+\]
+where $\sigma_1$ sums positive divisors. The $u$ derivative is strictly positive inside the strip. Use $|\sin(nx)|\le n\sin x$ on $[0,\pi]$ and $\sum n\sigma_1(n)r^n\le r(1+4r+r^2)/(1-r)^4<1.05r$ since $r<0.0044$.
+
+The second $v$ derivative is at most $-3/(2v^2)+24\pi^2(1.05r)<0$, since $v^2 r$ decreases here. At $\tau=(1+\mathrm i\sqrt3)/2$ the gradient vanishes by invariance under $\tau\mapsto1-1/\tau$, a basis change fixing the point with a nontrivial rotation as derivative. This proves the claimed maximum and its uniqueness up to lattice equivalence.
+
+\page{8 \quad A test with several zeros per cell}
+
+Use $l^2=\pi k/v$ and $\zeta=z/l$. Denote by $B_\tau(\zeta)$ the unit-mean intensity on page 7 in period coordinates. For zeros $a_1,\ldots,a_k$ in these coordinates, take
+\[
+ I(z)=\prod_i B_\tau(\zeta-a_i).
+\]
+Each factor is the intensity of a translated one-zero field evaluated at $z/\sqrt{k}$, with the exponential correction of page 2. Multiplying gives the required weight $\ee^{-|z|^2}$. By log uniqueness this represents every arrangement up to scale. Put $M=\int_0^1\int_0^1\prod_i B_\tau(x+\tau y-a_i)\dd x\dd y$. Then
+\[
+ K=\frac{K_\tau}{k^2 M}\sum_{i=1}^k\prod_{j\ne i}B_\tau(a_i-a_j).
+\]
+One factor of $k$ comes from area and one from the squared derivative upon dilation. This formula includes repeated zeros. It shows why deciding the one-zero case still leaves a many-body comparison.
+
+\subt{A numerical search}
+For $\tau=\mathrm i v$, the Fourier coefficients of $B_\tau(x+\tau y)$ at $(m,n)$ are
+\[
+ (-1)^{m+n+mn}\exp[-\pi(vm^2+n^2/v)/2].
+\]
+Indeed the first Fourier integration pairs two series indices differing by $m$. Completing the square shifts the remaining Gaussian sum by $(1+m)/2$. Unfolding over $y$ and transforming this Gaussian gives the formula.
+
+We truncated both frequencies at six, used a uniform $(3k+3)^2$ mesh for $M$ and optimized both coordinates of all zeros except the first, fixed by translation. Seven starts per case gave the following largest local values, rounded. The mesh is a numerical approximation and the starts give no global guarantees.
+
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+$v$ and $k$ & 2 & 3 & 4 & 6 & 8 & 12\\
+\midrule
+$1$ &3.653061&3.095920&3.735848&3.565197&3.735848&3.747754\\
+$\sqrt3$ &3.770920&3.419555&3.669316&3.770920&3.770920&3.669438\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rectangle of aspect $\sqrt3$ with two zeros at opposite half-period offsets generates the triangular lattice exactly. We checked this reduction and irregular arrays independently using the holomorphic series, and varied the mesh. No numerical result enters the uniform estimate.
+
+\page{9 \quad Checks and open comparison}
+
+\includegraphics[width=\linewidth]{zeros.png}
+
+{\small\color{ink}Periodic Husimi intensities at unit mean. Each dark spot is a zero. The square and triangular patterns are shown at the same physical scale. Curvature at the zeros determines the leading contribution from almost completely washed-out negativity.}
+
+\subt{How to disprove the candidate}
+The accompanying \texttt{verify.py} reads precision, product cutoff $n$ and a list of rational complex roots. It evaluates page 5 using ball arithmetic. In the log product for $K_\triangle$ the absolute remainder is at most
+\[
+ 6r^{n+1}/((1-r)(1-r^{n+1})),\qquad r=\exp(-\pi\sqrt3).
+\]
+This follows from the absolute log series and summation of a geometric progression. Only strict separation above the benchmark passes. Thus any negative answer has a finite witness detectable at sufficient precision. A proof of the proposed limit would instead require $\Sc(P)\le K_\triangle$ for every polynomial, or equivalently the cell inequality on page 8 for arbitrary square cells.
+
+\subt{Scope and context}
+The unbounded energy allowance is important. The periodic comparison uses an expanding envelope. It makes no claim that a finite-energy state attains the optimum. This question optimizes output negative volume. It does not concern the sign at a single point, a loss derivative at unit efficiency, or a log average of an intensity.
+
+{\small
+[1] B. Nugmanov, N. Zunikov and F. Ya. Khalili, \href{https://arxiv.org/abs/2201.03257v1}{Robustness of negativity of the Wigner function to dissipation}, especially (16) and Appendix A. Persistence and the displaced parity method motivate our question.
+
+[2] B. Nougmanov, \href{https://arxiv.org/abs/2509.21180v1}{Optimal squeezing to minimize vulnerability to losses}, (4)--(7) and Appendix 6.1. The negative volume and its derivative under attenuation are studied there, with squeezing optimized for small loss.}
+\end{document}
